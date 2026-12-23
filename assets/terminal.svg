@@ -75,7 +75,7 @@
       font-size="30"
       font-family="monospace"
       font-weight="bold">
-    Swif7Bl8ze@endeavouros
+    Swif7Bl8ze
 </text>
 
 <text x="680" y="200"
@@ -98,14 +98,14 @@
       fill="#cdd6f4"
       font-size="24"
       font-family="monospace">
-  computer science student at bits goa.
+  comp-sci undergrad
 </text>
 
 <text x="680" y="350"
       fill="#cdd6f4"
       font-size="24"
       font-family="monospace">
-  i build stuff, explore ideas,
+  i build fun stuff
 </text>
 
 <text x="680" y="385"
@@ -119,7 +119,7 @@
       fill="#cdd6f4"
       font-size="26"
       font-family="monospace">
-  just here for the vibes
+  No limit to the larp
 </text>
 
 <text x="680" y="505"
@@ -128,6 +128,7 @@
       font-family="monospace">
   shrivaths.vercel.app
 </text>
+     
   <!-- Falling Sakura Petal 1 -->
   <ellipse cx="150" cy="-100"
            rx="9" ry="5"
