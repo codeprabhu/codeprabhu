@@ -211,61 +211,54 @@ def build_svg(username: str, counts: dict[dt.date, int], total: int,
     title = node(svg, "title", id="city-title")
     title.text = f"{username}'s GitHub contribution city"
     desc = node(svg, "desc", id="city-desc")
-    desc.text = "A low-overhead isometric city built from the last 365 days of GitHub contributions. A faceless purple and silver voxel snake follows an A-star route and crumbles each active-day tower."
+    desc.text = "A low-overhead isometric city built from the last 365 days of GitHub contributions. A faceless sage-green and silver voxel snake follows an A-star route and crumbles each active-day tower."
 
     defs = node(svg, "defs")
     bg = node(defs, "linearGradient", id="background", x1="0", y1="0", x2="0", y2="1")
-    node(bg, "stop", offset="0", **{"stop-color": "#100a1c"})
-    node(bg, "stop", offset="1", **{"stop-color": "#080711"})
+    node(bg, "stop", offset="0", **{"stop-color": "#171a13"})
+    node(bg, "stop", offset="1", **{"stop-color": "#0d100c"})
     front = node(defs, "linearGradient", id="tower-front", x1="0", y1="0", x2="1", y2="1")
-    node(front, "stop", offset="0", **{"stop-color": "#35283f"})
-    node(front, "stop", offset="1", **{"stop-color": "#191321"})
+    node(front, "stop", offset="0", **{"stop-color": "#403a2b"})
+    node(front, "stop", offset="1", **{"stop-color": "#24271d"})
     side = node(defs, "linearGradient", id="tower-side", x1="0", y1="0", x2="1", y2="0")
-    node(side, "stop", offset="0", **{"stop-color": "#211827"})
-    node(side, "stop", offset="1", **{"stop-color": "#100d18"})
+    node(side, "stop", offset="0", **{"stop-color": "#2b2d21"})
+    node(side, "stop", offset="1", **{"stop-color": "#171a13"})
     roof = node(defs, "linearGradient", id="tower-roof", x1="0", y1="0", x2="1", y2="1")
-    node(roof, "stop", offset="0", **{"stop-color": "#9b78b7"})
-    node(roof, "stop", offset="1", **{"stop-color": "#513a69"})
+    node(roof, "stop", offset="0", **{"stop-color": "#9b966b"})
+    node(roof, "stop", offset="1", **{"stop-color": "#5b7048"})
     snake_top = node(defs, "linearGradient", id="snake-top", x1="0", y1="0", x2="1", y2="1")
-    node(snake_top, "stop", offset="0", **{"stop-color": "#d2cbd9"})
-    node(snake_top, "stop", offset=".55", **{"stop-color": "#9a8aa9"})
-    node(snake_top, "stop", offset="1", **{"stop-color": "#776582"})
+    node(snake_top, "stop", offset="0", **{"stop-color": "#d0d2c1"})
+    node(snake_top, "stop", offset=".55", **{"stop-color": "#aeb5a0"})
+    node(snake_top, "stop", offset="1", **{"stop-color": "#7d8b72"})
     snake_left = node(defs, "linearGradient", id="snake-left", x1="0", y1="0", x2="1", y2="1")
-    node(snake_left, "stop", offset="0", **{"stop-color": "#78658b"})
-    node(snake_left, "stop", offset="1", **{"stop-color": "#493a5c"})
+    node(snake_left, "stop", offset="0", **{"stop-color": "#78866a"})
+    node(snake_left, "stop", offset="1", **{"stop-color": "#4b5940"})
     snake_right = node(defs, "linearGradient", id="snake-right", x1="0", y1="0", x2="1", y2="0")
-    node(snake_right, "stop", offset="0", **{"stop-color": "#574866"})
-    node(snake_right, "stop", offset="1", **{"stop-color": "#30263d"})
+    node(snake_right, "stop", offset="0", **{"stop-color": "#59664b"})
+    node(snake_right, "stop", offset="1", **{"stop-color": "#34402e"})
 
     node(svg, "rect", x="0", y="0", width="1080", height="650", fill="url(#background)")
-    # Sparse static stars: no filters, blur, or animated particles.
-    stars = node(svg, "g", fill="#b9a6cc", opacity=".48")
-    for i in range(34):
-        x = (i * 173 + 71) % 1040 + 20
-        y = (i * 97 + 33) % 160 + 18
-        node(stars, "circle", cx=x, cy=y, r=(0.55 if i % 3 else 0.85))
-    node(svg, "rect", x="12", y="12", width="1056", height="626", fill="none", stroke="#70577f", stroke_width="1", opacity=".78")
-    add_text(svg, 42, 44, "~/ contribution-city", size=20, fill="#e9d8f4", weight="bold")
-    add_text(svg, 1038, 42, "// 03 · ACTIVITY MAP", size=11, fill="#a99ab7", anchor="end", spacing="3")
-    node(svg, "path", d="M42 60H1038", stroke="#493653", fill="none")
-    add_text(svg, 42, 91, "$ ./city --full-range  # one tile per date", size=12, fill="#b6a5c3")
-    add_text(svg, 42, 124, "CONTRIBUTION TRACE", size=10, fill="#a99ab7", spacing="2")
-    add_text(svg, 42, 154, f"{total:,}", size=23, fill="#f1e5f7", weight="bold")
-    add_text(svg, 106, 154, "contributions", size=13, fill="#c7b8d0")
-    add_text(svg, 42, 177, f"{len(active)} active days · peak {max_count} · {username}", size=11, fill="#a99ab7")
+    # Minimal contribution count; the city itself is the focal point.
+    add_text(svg, 38, 54, f"{total:,}", size=27, fill="#e8e2c8", weight="bold")
+    add_text(svg, 105, 54, "contributions", size=14, fill="#c9c5a8")
+
+    # Zoom the complete isometric scene inside the same SVG viewport.
+    # The enlarged world is clipped naturally by the SVG viewBox; canvas size
+    # remains 1080x650, while the city occupies substantially more of it.
+    world = node(svg, "g", id="city-world", transform="translate(-270 -180) scale(1.5)")
 
     # Calendar ground plane, drawn once: exactly one diamond per date.
-    plane = node(svg, "g", id="calendar-ground", stroke="#3a2c46", stroke_width=".55", stroke_linejoin="round")
+    plane = node(world, "g", id="calendar-ground", stroke="#3d4432", stroke_width=".55", stroke_linejoin="round")
     count_by_cell = {d["cell"]: d["count"] for d in day_data}
     for w in range(weeks):
         for weekday in range(7):
             x, y = centre((w, weekday))
             count = count_by_cell.get((w, weekday), 0)
             if count == 0:
-                fill = "#211a2c"
+                fill = "#252a20"
             else:
                 ratio = count / max_count
-                fill = "#4c365e" if ratio < .25 else "#634579" if ratio < .5 else "#805b9c" if ratio < .75 else "#a17abd"
+                fill = "#40543a" if ratio < .25 else "#5b7048" if ratio < .5 else "#7c8b58" if ratio < .75 else "#a6a36b"
             node(plane, "polygon", points=f"{x:.2f},{y-tile_y:.2f} {x+tile_x:.2f},{y:.2f} {x:.2f},{y+tile_y:.2f} {x-tile_x:.2f},{y:.2f}", fill=fill)
 
     # A* route is deliberately faint; snake geometry is the visible path.
@@ -275,11 +268,11 @@ def build_svg(username: str, counts: dict[dt.date, int], total: int,
     path_d = "M " + " L ".join(f"{x:.2f},{y:.2f}" for x, y in relative_points)
     # Keep one shared motion path instead of embedding a long path string in
     # every snake segment. This materially reduces SVG size and parse work.
-    node(svg, "path", id="motion-path", d=path_d, fill="none", stroke="none", visibility="hidden")
-    node(svg, "path", id="snake-route", d=path_d, transform=f"translate({path_origin_x:.2f} {path_origin_y:.2f})",
-         fill="none", stroke="#aa96bd", stroke_width="1", opacity=".075", stroke_dasharray="2 7")
+    node(world, "path", id="motion-path", d=path_d, fill="none", stroke="none", visibility="hidden")
+    node(world, "path", id="snake-route", d=path_d, transform=f"translate({path_origin_x:.2f} {path_origin_y:.2f})",
+         fill="none", stroke="#78845f", stroke_width="1", opacity=".075", stroke_dasharray="2 7")
 
-    buildings = node(svg, "g", id="buildings")
+    buildings = node(world, "g", id="buildings")
     # Back-to-front painter ordering keeps towers from drawing over nearer towers.
     for index, item in enumerate(sorted(active, key=lambda d: (centre(d["cell"])[1], centre(d["cell"])[0]))):
         cell = item["cell"]
@@ -300,9 +293,9 @@ def build_svg(username: str, counts: dict[dt.date, int], total: int,
         tower = node(buildings, "g", id=f"tower-{index}", **{"data-date": item["date"].isoformat(), "data-count": count})
         node(tower, "ellipse", cx=f"{cx+1:.2f}", cy=f"{cy+1.6:.2f}", rx="7.2", ry="3.5", fill="#05030a", opacity=".42")
         structure = node(tower, "g", id=f"tower-{index}-structure")
-        # Two dark facades and a clean roof cap.
-        node(structure, "polygon", points=f"{cx-rx:.2f},{cy-height:.2f} {cx:.2f},{cy-height+ry:.2f} {cx:.2f},{cy+ry:.2f} {cx-rx:.2f},{cy:.2f}", fill="url(#tower-front)", stroke="#4a3858", stroke_width=".55")
-        node(structure, "polygon", points=f"{cx:.2f},{cy-height+ry:.2f} {cx+rx:.2f},{cy-height:.2f} {cx+rx:.2f},{cy:.2f} {cx:.2f},{cy+ry:.2f}", fill="url(#tower-side)", stroke="#382941", stroke_width=".55")
+        # Two earth-dark facades and a moss-toned roof cap.
+        node(structure, "polygon", points=f"{cx-rx:.2f},{cy-height:.2f} {cx:.2f},{cy-height+ry:.2f} {cx:.2f},{cy+ry:.2f} {cx-rx:.2f},{cy:.2f}", fill="url(#tower-front)", stroke="#5a5940", stroke_width=".55")
+        node(structure, "polygon", points=f"{cx:.2f},{cy-height+ry:.2f} {cx+rx:.2f},{cy-height:.2f} {cx+rx:.2f},{cy:.2f} {cx:.2f},{cy+ry:.2f}", fill="url(#tower-side)", stroke="#414632", stroke_width=".55")
         # Floor ledges consolidated into one path per tower.
         ledges: list[str] = []
         left_windows: list[str] = []
@@ -321,14 +314,14 @@ def build_svg(username: str, counts: dict[dt.date, int], total: int,
                 yy = cy - height + floor * floor_h
                 ledges.append(f"M{cx-rx:.2f},{yy:.2f}L{cx:.2f},{yy+ry:.2f}L{cx+rx:.2f},{yy:.2f}")
         if ledges:
-            node(structure, "path", d=" ".join(ledges), fill="none", stroke="#594365", stroke_width=".42", opacity=".8")
-        node(structure, "path", d=" ".join(left_windows), fill="#d3a4d9", opacity=".84")
-        node(structure, "path", d=" ".join(right_windows), fill="#c391d0", opacity=".76")
-        node(structure, "polygon", points=f"{cx-rx:.2f},{cy-height:.2f} {cx:.2f},{cy-height-ry:.2f} {cx+rx:.2f},{cy-height:.2f} {cx:.2f},{cy-height+ry:.2f}", fill="url(#tower-roof)", stroke="#a17dbb", stroke_width=".55")
+            node(structure, "path", d=" ".join(ledges), fill="none", stroke="#68724b", stroke_width=".42", opacity=".8")
+        node(structure, "path", d=" ".join(left_windows), fill="#d8c58c", opacity=".84")
+        node(structure, "path", d=" ".join(right_windows), fill="#b6c68b", opacity=".76")
+        node(structure, "polygon", points=f"{cx-rx:.2f},{cy-height:.2f} {cx:.2f},{cy-height-ry:.2f} {cx+rx:.2f},{cy-height:.2f} {cx:.2f},{cy-height+ry:.2f}", fill="url(#tower-roof)", stroke="#a7a477", stroke_width=".55")
         # A tiny rooftop cap gives high-rises a less generic silhouette.
         if floors >= 5:
             cap_h = 4.0
-            node(structure, "polygon", points=f"{cx-2.2:.2f},{cy-height-ry*.12-cap_h:.2f} {cx:.2f},{cy-height-ry*.12-cap_h+1.1:.2f} {cx+2.2:.2f},{cy-height-ry*.12-cap_h:.2f} {cx:.2f},{cy-height-ry*.12-cap_h-1.1:.2f}", fill="#30243c", stroke="#77608a", stroke_width=".3")
+            node(structure, "polygon", points=f"{cx-2.2:.2f},{cy-height-ry*.12-cap_h:.2f} {cx:.2f},{cy-height-ry*.12-cap_h+1.1:.2f} {cx+2.2:.2f},{cy-height-ry*.12-cap_h:.2f} {cx:.2f},{cy-height-ry*.12-cap_h-1.1:.2f}", fill="#343c2b", stroke="#78845c", stroke_width=".3")
 
         # One structure fade/sink animation per building.
         node(structure, "animate", attributeName="opacity", values=f"1;1;0;0;0;1", keyTimes=key_times,
@@ -340,14 +333,14 @@ def build_svg(username: str, counts: dict[dt.date, int], total: int,
         # Two small isometric chunks break away from the tower at impact.
         rubble = node(tower, "g", id=f"tower-{index}-rubble", opacity="0")
         for shard_index, (ox, oy, dx, dy, shade) in enumerate((
-            (-2.4, -2.0, -9.0, -13.0, "#a48ab8"),
-            (2.0, 1.0, 10.0, -9.0, "#756184"),
+            (-2.4, -2.0, -9.0, -13.0, "#a8a77b"),
+            (2.0, 1.0, 10.0, -9.0, "#788b62"),
         )):
             sx, sy = cx + ox, cy - height * .52 + oy
             shard = node(rubble, "g", transform=f"translate({sx:.2f} {sy:.2f})")
-            node(shard, "polygon", points="-2.0,-2.8 0,-4.0 2.0,-2.8 0,-1.6", fill=shade, stroke="#c0afca", stroke_width=".25")
-            node(shard, "polygon", points="-2.0,-2.8 0,-1.6 0,1.5 -2.0,.3", fill="#4d3d5b", stroke="#7e6a8f", stroke_width=".2")
-            node(shard, "polygon", points="0,-1.6 2.0,-2.8 2.0,.3 0,1.5", fill="#30273a", stroke="#65536f", stroke_width=".2")
+            node(shard, "polygon", points="-2.0,-2.8 0,-4.0 2.0,-2.8 0,-1.6", fill=shade, stroke="#c3cbb7", stroke_width=".25")
+            node(shard, "polygon", points="-2.0,-2.8 0,-1.6 0,1.5 -2.0,.3", fill="#4b5940", stroke="#879477", stroke_width=".2")
+            node(shard, "polygon", points="0,-1.6 2.0,-2.8 2.0,.3 0,1.5", fill="#35422f", stroke="#657454", stroke_width=".2")
         # The debris cluster moves as one compact group. The fragments are
         # already separated in local space, avoiding per-shard animation nodes.
         dx, dy = (-2.0, -12.0)
@@ -358,31 +351,31 @@ def build_svg(username: str, counts: dict[dt.date, int], total: int,
              dur=f"{duration:.3f}s", repeatCount="indefinite")
 
     # Snake: eight compact isometric blocks. No eyes, mouth, or face.
-    snake = node(svg, "g", id="isometric-snake")
+    snake = node(world, "g", id="isometric-snake")
     palette = [
         ("url(#snake-top)", "url(#snake-left)", "url(#snake-right)"),
-        ("#a99bb6", "#756386", "#493a5c"),
-        ("#a294b0", "#705e81", "#453653"),
-        ("#9b8aa9", "#6a587b", "#40324e"),
-        ("#93819f", "#635173", "#3b2e49"),
-        ("#8b7997", "#5c4b6c", "#382b44"),
-        ("#83718f", "#564664", "#34283f"),
-        ("#7b6987", "#50415d", "#30263a"),
+        ("#cbd1bf", "#879579", "#56664c"),
+        ("#c1c9b5", "#7f8e72", "#506047"),
+        ("#b8c1aa", "#77876a", "#4a5b42"),
+        ("#aeb99f", "#6f8063", "#45563d"),
+        ("#a4b095", "#68795c", "#405239"),
+        ("#9aa88b", "#617354", "#3b4d35"),
+        ("#909f82", "#5a6d4e", "#36482f"),
     ]
     def voxel(parent: ET.Element, scale: float, colours: tuple[str, str, str], head: bool = False) -> None:
         top, left, right = colours
         rxv, ryv, hv = 5.8 * scale, 2.9 * scale, 6.5 * scale
         g = node(parent, "g")
-        node(g, "polygon", points=f"{-rxv:.2f},{-hv:.2f} 0,{-hv+ryv:.2f} 0,{ryv:.2f} {-rxv:.2f},0", fill=left, stroke="#b7aabd", stroke_width=".38")
-        node(g, "polygon", points=f"0,{-hv+ryv:.2f} {rxv:.2f},{-hv:.2f} {rxv:.2f},0 0,{ryv:.2f}", fill=right, stroke="#5b4d68", stroke_width=".38")
-        node(g, "polygon", points=f"{-rxv:.2f},{-hv:.2f} 0,{-hv-ryv:.2f} {rxv:.2f},{-hv:.2f} 0,{-hv+ryv:.2f}", fill=top, stroke="#d1c7d8", stroke_width=".48")
-        node(g, "path", d=f"M{-rxv+1:.2f},{-hv-.1:.2f}L0,{-hv+ryv-.2:.2f}L{rxv-1:.2f},{-hv-.1:.2f}", fill="none", stroke="#e0d9e5" if head else "#b9aec5", stroke_width=".42", opacity=".62")
+        node(g, "polygon", points=f"{-rxv:.2f},{-hv:.2f} 0,{-hv+ryv:.2f} 0,{ryv:.2f} {-rxv:.2f},0", fill=left, stroke="#c3c7b4", stroke_width=".38")
+        node(g, "polygon", points=f"0,{-hv+ryv:.2f} {rxv:.2f},{-hv:.2f} {rxv:.2f},0 0,{ryv:.2f}", fill=right, stroke="#536249", stroke_width=".38")
+        node(g, "polygon", points=f"{-rxv:.2f},{-hv:.2f} 0,{-hv-ryv:.2f} {rxv:.2f},{-hv:.2f} 0,{-hv+ryv:.2f}", fill=top, stroke="#d6d8c8", stroke_width=".48")
+        node(g, "path", d=f"M{-rxv+1:.2f},{-hv-.1:.2f}L0,{-hv+ryv-.2:.2f}L{rxv-1:.2f},{-hv-.1:.2f}", fill="none", stroke="#e1e4d4" if head else "#c2c8b3", stroke_width=".42", opacity=".62")
 
     # Static fallback pose: rasterizers and previewers that do not execute
     # SMIL still show a complete isometric voxel snake instead of eight
     # overlapping blocks at the motion-path origin. In browsers that support
     # SMIL, this fallback fades out after the animated snake takes over.
-    fallback = node(svg, "g", id="snake-static-fallback")
+    fallback = node(world, "g", id="snake-static-fallback")
     for segment in range(8):
         route_index = max(0, steps - segment)
         fallback_x, fallback_y = centre(route[route_index])
@@ -419,11 +412,11 @@ def build_svg(username: str, counts: dict[dt.date, int], total: int,
         ET.SubElement(motion, qname("mpath"), {"{http://www.w3.org/1999/xlink}href": "#motion-path"})
 
     # Footer and metadata.
-    add_text(svg, 42, 618, "quiet", size=10, fill="#c0b2cc")
-    for i, colour in enumerate(("#211a2c", "#4c365e", "#634579", "#805b9c", "#a17abd")):
+    add_text(svg, 42, 618, "quiet", size=10, fill="#c1bea1")
+    for i, colour in enumerate(("#252a20", "#40543a", "#5b7048", "#7c8b58", "#a6a36b")):
         node(svg, "rect", x=91 + i * 19, y=608, width="15", height="9", fill=colour)
-    add_text(svg, 196, 618, "more activity", size=10, fill="#c0b2cc")
-    add_text(svg, 1038, 618, f"{first_day_label(counts)} — {today_label(counts)}", size=10, fill="#c0b2cc", anchor="end")
+    add_text(svg, 196, 618, "more activity", size=10, fill="#c1bea1")
+    add_text(svg, 1038, 618, f"{first_day_label(counts)} — {today_label(counts)}", size=10, fill="#c1bea1", anchor="end")
 
     output.parent.mkdir(parents=True, exist_ok=True)
     ET.ElementTree(svg).write(output, encoding="utf-8", xml_declaration=True)

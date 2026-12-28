@@ -9,7 +9,7 @@ The city is generated from the GitHub GraphQL contribution calendar by `scripts/
 3. Open **Actions → Update contribution city → Run workflow** and run it on this branch.
 4. The workflow replaces the included sample preview at `assets/contribution-city.svg` with the current 365-day contribution calendar and commits the generated SVG.
 
-The included SVG is a visual preview generated with deterministic demo data so the isometric voxel snake is visible immediately. Its displayed contribution totals are not real. The first successful workflow run replaces it with live data.
+The included SVG is a visual preview generated with deterministic demo data so the zoomed-in isometric voxel snake is visible immediately. The palette uses forest greens, warm earth-browns, muted sage and brushed-silver highlights. Its displayed contribution totals are not real. The first successful workflow run replaces it with live data.
 
 ## Optional private contribution counts
 
