@@ -7,5 +7,5 @@
 </p>
 
 <p align="center">
-  <img src="assets/contribution-city.svg" width="100%" alt="Animated isometric GitHub contribution city with a voxel snake" />
+  <img src="assets/contribution-city.svg" width="100%" alt="Animated isometric GitHub contribution city with a faceless purple and silver voxel snake" />
 </p>

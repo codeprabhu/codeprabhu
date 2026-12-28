@@ -378,6 +378,35 @@ def build_svg(username: str, counts: dict[dt.date, int], total: int,
         node(g, "polygon", points=f"{-rxv:.2f},{-hv:.2f} 0,{-hv-ryv:.2f} {rxv:.2f},{-hv:.2f} 0,{-hv+ryv:.2f}", fill=top, stroke="#d1c7d8", stroke_width=".48")
         node(g, "path", d=f"M{-rxv+1:.2f},{-hv-.1:.2f}L0,{-hv+ryv-.2:.2f}L{rxv-1:.2f},{-hv-.1:.2f}", fill="none", stroke="#e0d9e5" if head else "#b9aec5", stroke_width=".42", opacity=".62")
 
+    # Static fallback pose: rasterizers and previewers that do not execute
+    # SMIL still show a complete isometric voxel snake instead of eight
+    # overlapping blocks at the motion-path origin. In browsers that support
+    # SMIL, this fallback fades out after the animated snake takes over.
+    fallback = node(svg, "g", id="snake-static-fallback")
+    for segment in range(8):
+        route_index = max(0, steps - segment)
+        fallback_x, fallback_y = centre(route[route_index])
+        fallback_block = node(
+            fallback,
+            "g",
+            transform=f"translate({fallback_x:.2f} {fallback_y:.2f})",
+        )
+        voxel(
+            fallback_block,
+            1.05 if segment == 0 else 1.0 - segment * .018,
+            palette[segment],
+            head=(segment == 0),
+        )
+    node(
+        fallback,
+        "animate",
+        attributeName="opacity",
+        values="1;0",
+        dur="0.45s",
+        begin="0s",
+        fill="freeze",
+    )
+
     for segment in range(8):
         colours = palette[segment]
         block = node(snake, "g", id=f"snake-block-{segment}",
