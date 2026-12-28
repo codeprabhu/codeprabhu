@@ -1,12 +1,11 @@
 <p align="center">
-  <img src="assets/banner.gif" width="100%">
-</p>
-<p align="center">
-  <img src="assets/terminal.svg" width="100%">
+  <img src="assets/solarpunk.gif" width="100%" alt="" />
 </p>
 
-<br>
+<p align="center">
+  <img src="assets/terminal-solarpunk-autumn.svg" width="100%" alt="Profile terminal" />
+</p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/codeprabhu/codeprabhu/output/github-snake-dark.svg" alt="Snake animation" />
+  <img src="assets/contribution-city.svg" width="100%" alt="Animated isometric GitHub contribution city with a faceless sage-green and silver voxel snake" />
 </p>

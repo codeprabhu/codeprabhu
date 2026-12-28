@@ -1,0 +1,469 @@
+<svg width="1200" height="820" viewBox="0 0 1200 820"
+     xmlns="http://www.w3.org/2000/svg">
+
+  <defs>
+    <linearGradient id="eosGradient"
+                    x1="0%" y1="0%"
+                    x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#d58a4b"/>
+      <stop offset="35%" stop-color="#b87543"/>
+      <stop offset="70%" stop-color="#82935b"/>
+      <stop offset="100%" stop-color="#526b45"/>
+    </linearGradient>
+
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="1.8" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="820" fill="#111711"/>
+
+  <!-- Top Prompt -->
+  <text x="40" y="60"
+        fill="#b5c58a"
+        font-size="28"
+        font-family="monospace">➜</text>
+
+  <text x="75" y="60"
+        fill="#c69a62"
+        font-size="28"
+        font-family="monospace">~</text>
+
+  <text x="115" y="60"
+        fill="#e3dfc8"
+        font-size="28"
+        font-family="monospace">fastfetch</text>
+
+ <!-- ASCII Logo -->
+<g transform="translate(20,210) scale(1.25)">
+
+  <text
+      fill="url(#eosGradient)"
+      filter="url(#glow)"
+      font-size="22"
+      font-family="monospace"
+      xml:space="preserve">
+
+    <tspan x="0" dy="0">                     ./o.</tspan>
+    <tspan x="0" dy="24">                   ./sssso-</tspan>
+    <tspan x="0" dy="24">                 `:osssssss+-</tspan>
+    <tspan x="0" dy="24">               `:+sssssssssso/.</tspan>
+    <tspan x="0" dy="24">             `-/ossssssssssssso/.</tspan>
+    <tspan x="0" dy="24">           `-/+sssssssssssssssso+:`</tspan>
+    <tspan x="0" dy="24">         `-:/+sssssssssssssssssso+/.</tspan>
+    <tspan x="0" dy="24">       `.://osssssssssssssssssssso++-</tspan>
+    <tspan x="0" dy="24">      .://+ssssssssssssssssssssssso++:</tspan>
+    <tspan x="0" dy="24">    .:///ossssssssssssssssssssssssso++:</tspan>
+    <tspan x="0" dy="24">  `:////ssssssssssssssssssssssssssso+++.</tspan>
+    <tspan x="0" dy="24">`-////+ssssssssssssssssssssssssssso++++-</tspan>
+    <tspan x="0" dy="24"> `..-+oosssssssssssssssssssssssso+++++/`</tspan>
+    <tspan x="0" dy="24">   ./++++++++++++++++++++++++++++++/:.</tspan>
+    <tspan x="0" dy="24">  `:::::::::::::::::::::::::------``</tspan>
+
+  </text>
+
+</g>
+
+<!-- Username -->
+<text x="680" y="170"
+      fill="#d7c6a0"
+      font-size="30"
+      font-family="monospace"
+      font-weight="bold">
+    Swif7Bl8ze
+</text>
+
+<text x="680" y="200"
+      fill="#8b9277"
+      font-size="24"
+      font-family="monospace">
+    ----------------------
+</text>
+
+<!-- Intro -->
+
+<text x="680" y="250"
+      fill="#e3dfc8"
+      font-size="24"
+      font-family="monospace">
+  hey, i'm shrivaths
+</text>
+
+<text x="680" y="285"
+      fill="#e3dfc8"
+      font-size="24"
+      font-family="monospace">
+  comp-sci undergrad
+</text>
+
+<text x="680" y="350"
+      fill="#e3dfc8"
+      font-size="24"
+      font-family="monospace">
+  i build fun stuff
+</text>
+
+<text x="680" y="385"
+      fill="#e3dfc8"
+      font-size="24"
+      font-family="monospace">
+  and learn new things.
+</text>
+
+<text x="680" y="450"
+      fill="#e3dfc8"
+      font-size="26"
+      font-family="monospace">
+  No limit to the larp
+</text>
+
+<text x="680" y="505"
+      fill="#c69a62"
+      font-size="22"
+      font-family="monospace">
+  shrivaths.vercel.app
+</text>
+     
+
+  <!-- Falling autumn leaf 1 -->
+  <g opacity="0.62">
+    <path d="M 150 -100 C 138 -112, 125 -103, 128 -91
+             C 135 -77, 158 -78, 168 -96
+             C 174 -108, 160 -118, 150 -100"
+          fill="#b84b32" stroke="#d6b879" stroke-width="1.2" stroke-linejoin="round">
+      <animateTransform attributeName="transform" type="rotate"
+        values="30 150 -100;85 150 -100;5 150 -100;30 150 -100"
+        dur="14s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.75;1;0.8;0.75"
+        dur="14s" repeatCount="indefinite"/>
+    </path>
+    <path d="M 135 -87 Q 150 -96 165 -110"
+          fill="none" stroke="#e2c58a" stroke-width="1" opacity="0.7"/>
+    <animateTransform attributeName="transform" type="translate"
+      values="0 0;55 250;-40 520;35 780;0 950"
+      dur="14s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0.85;0.85;0"
+      keyTimes="0;0.12;0.85;1" dur="14s" repeatCount="indefinite"/>
+  </g>
+  <!-- Falling autumn leaf 2 -->
+  <g opacity="0.7">
+    <path d="M 350 -50 C 338 -62, 325 -53, 328 -41
+             C 335 -27, 358 -28, 368 -46
+             C 374 -58, 360 -68, 350 -50"
+          fill="#d66a32" stroke="#d6b879" stroke-width="1.2" stroke-linejoin="round">
+      <animateTransform attributeName="transform" type="rotate"
+        values="-35 350 -50;20 350 -50;-60 350 -50;-35 350 -50"
+        dur="18s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.75;1;0.8;0.75"
+        dur="18s" repeatCount="indefinite"/>
+    </path>
+    <path d="M 335 -37 Q 350 -46 365 -60"
+          fill="none" stroke="#e2c58a" stroke-width="1" opacity="0.7"/>
+    <animateTransform attributeName="transform" type="translate"
+      values="0 0;55 250;-40 520;35 780;0 950"
+      dur="18s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0.85;0.85;0"
+      keyTimes="0;0.12;0.85;1" dur="18s" repeatCount="indefinite"/>
+  </g>
+  <!-- Falling autumn leaf 3 -->
+  <g opacity="0.78">
+    <path d="M 550 -80 C 538 -92, 525 -83, 528 -71
+             C 535 -57, 558 -58, 568 -76
+             C 574 -88, 560 -98, 550 -80"
+          fill="#718b45" stroke="#d6b879" stroke-width="1.2" stroke-linejoin="round">
+      <animateTransform attributeName="transform" type="rotate"
+        values="30 550 -80;85 550 -80;5 550 -80;30 550 -80"
+        dur="12s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.75;1;0.8;0.75"
+        dur="12s" repeatCount="indefinite"/>
+    </path>
+    <path d="M 535 -67 Q 550 -76 565 -90"
+          fill="none" stroke="#e2c58a" stroke-width="1" opacity="0.7"/>
+    <animateTransform attributeName="transform" type="translate"
+      values="0 0;55 250;-40 520;35 780;0 950"
+      dur="12s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0.85;0.85;0"
+      keyTimes="0;0.12;0.85;1" dur="12s" repeatCount="indefinite"/>
+  </g>
+  <!-- Falling autumn leaf 4 -->
+  <g opacity="0.86">
+    <path d="M 800 -30 C 788 -42, 775 -33, 778 -21
+             C 785 -7, 808 -8, 818 -26
+             C 824 -38, 810 -48, 800 -30"
+          fill="#b84b32" stroke="#d6b879" stroke-width="1.2" stroke-linejoin="round">
+      <animateTransform attributeName="transform" type="rotate"
+        values="-35 800 -30;20 800 -30;-60 800 -30;-35 800 -30"
+        dur="16s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.75;1;0.8;0.75"
+        dur="16s" repeatCount="indefinite"/>
+    </path>
+    <path d="M 785 -17 Q 800 -26 815 -40"
+          fill="none" stroke="#e2c58a" stroke-width="1" opacity="0.7"/>
+    <animateTransform attributeName="transform" type="translate"
+      values="0 0;55 250;-40 520;35 780;0 950"
+      dur="16s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0.85;0.85;0"
+      keyTimes="0;0.12;0.85;1" dur="16s" repeatCount="indefinite"/>
+  </g>
+  <!-- Falling autumn leaf 5 -->
+  <g opacity="0.62">
+    <path d="M 1050 -120 C 1038 -132, 1025 -123, 1028 -111
+             C 1035 -97, 1058 -98, 1068 -116
+             C 1074 -128, 1060 -138, 1050 -120"
+          fill="#d66a32" stroke="#d6b879" stroke-width="1.2" stroke-linejoin="round">
+      <animateTransform attributeName="transform" type="rotate"
+        values="30 1050 -120;85 1050 -120;5 1050 -120;30 1050 -120"
+        dur="20s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.75;1;0.8;0.75"
+        dur="20s" repeatCount="indefinite"/>
+    </path>
+    <path d="M 1035 -107 Q 1050 -116 1065 -130"
+          fill="none" stroke="#e2c58a" stroke-width="1" opacity="0.7"/>
+    <animateTransform attributeName="transform" type="translate"
+      values="0 0;55 250;-40 520;35 780;0 950"
+      dur="20s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0.85;0.85;0"
+      keyTimes="0;0.12;0.85;1" dur="20s" repeatCount="indefinite"/>
+  </g>
+  <!-- Falling autumn leaf 6 -->
+  <g opacity="0.7">
+    <path d="M 100 -200 C 88 -212, 75 -203, 78 -191
+             C 85 -177, 108 -178, 118 -196
+             C 124 -208, 110 -218, 100 -200"
+          fill="#718b45" stroke="#d6b879" stroke-width="1.2" stroke-linejoin="round">
+      <animateTransform attributeName="transform" type="rotate"
+        values="-35 100 -200;20 100 -200;-60 100 -200;-35 100 -200"
+        dur="17s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.75;1;0.8;0.75"
+        dur="17s" repeatCount="indefinite"/>
+    </path>
+    <path d="M 85 -187 Q 100 -196 115 -210"
+          fill="none" stroke="#e2c58a" stroke-width="1" opacity="0.7"/>
+    <animateTransform attributeName="transform" type="translate"
+      values="0 0;55 250;-40 520;35 780;0 950"
+      dur="17s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0.85;0.85;0"
+      keyTimes="0;0.12;0.85;1" dur="17s" repeatCount="indefinite"/>
+  </g>
+  <!-- Falling autumn leaf 7 -->
+  <g opacity="0.78">
+    <path d="M 220 -350 C 208 -362, 195 -353, 198 -341
+             C 205 -327, 228 -328, 238 -346
+             C 244 -358, 230 -368, 220 -350"
+          fill="#c65b35" stroke="#d6b879" stroke-width="1.2" stroke-linejoin="round">
+      <animateTransform attributeName="transform" type="rotate"
+        values="30 220 -350;85 220 -350;5 220 -350;30 220 -350"
+        dur="19s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.75;1;0.8;0.75"
+        dur="19s" repeatCount="indefinite"/>
+    </path>
+    <path d="M 205 -337 Q 220 -346 235 -360"
+          fill="none" stroke="#e2c58a" stroke-width="1" opacity="0.7"/>
+    <animateTransform attributeName="transform" type="translate"
+      values="0 0;55 250;-40 520;35 780;0 950"
+      dur="19s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0.85;0.85;0"
+      keyTimes="0;0.12;0.85;1" dur="19s" repeatCount="indefinite"/>
+  </g>
+  <!-- Falling autumn leaf 8 -->
+  <g opacity="0.86">
+    <path d="M 420 -150 C 408 -162, 395 -153, 398 -141
+             C 405 -127, 428 -128, 438 -146
+             C 444 -158, 430 -168, 420 -150"
+          fill="#9b6b36" stroke="#d6b879" stroke-width="1.2" stroke-linejoin="round">
+      <animateTransform attributeName="transform" type="rotate"
+        values="-35 420 -150;20 420 -150;-60 420 -150;-35 420 -150"
+        dur="13s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.75;1;0.8;0.75"
+        dur="13s" repeatCount="indefinite"/>
+    </path>
+    <path d="M 405 -137 Q 420 -146 435 -160"
+          fill="none" stroke="#e2c58a" stroke-width="1" opacity="0.7"/>
+    <animateTransform attributeName="transform" type="translate"
+      values="0 0;55 250;-40 520;35 780;0 950"
+      dur="13s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0.85;0.85;0"
+      keyTimes="0;0.12;0.85;1" dur="13s" repeatCount="indefinite"/>
+  </g>
+  <!-- Falling autumn leaf 9 -->
+  <g opacity="0.62">
+    <path d="M 620 -280 C 608 -292, 595 -283, 598 -271
+             C 605 -257, 628 -258, 638 -276
+             C 644 -288, 630 -298, 620 -280"
+          fill="#718b45" stroke="#d6b879" stroke-width="1.2" stroke-linejoin="round">
+      <animateTransform attributeName="transform" type="rotate"
+        values="30 620 -280;85 620 -280;5 620 -280;30 620 -280"
+        dur="16s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.75;1;0.8;0.75"
+        dur="16s" repeatCount="indefinite"/>
+    </path>
+    <path d="M 605 -267 Q 620 -276 635 -290"
+          fill="none" stroke="#e2c58a" stroke-width="1" opacity="0.7"/>
+    <animateTransform attributeName="transform" type="translate"
+      values="0 0;55 250;-40 520;35 780;0 950"
+      dur="16s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0.85;0.85;0"
+      keyTimes="0;0.12;0.85;1" dur="16s" repeatCount="indefinite"/>
+  </g>
+  <!-- Falling autumn leaf 10 -->
+  <g opacity="0.7">
+    <path d="M 900 -180 C 888 -192, 875 -183, 878 -171
+             C 885 -157, 908 -158, 918 -176
+             C 924 -188, 910 -198, 900 -180"
+          fill="#d66a32" stroke="#d6b879" stroke-width="1.2" stroke-linejoin="round">
+      <animateTransform attributeName="transform" type="rotate"
+        values="-35 900 -180;20 900 -180;-60 900 -180;-35 900 -180"
+        dur="15s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.75;1;0.8;0.75"
+        dur="15s" repeatCount="indefinite"/>
+    </path>
+    <path d="M 885 -167 Q 900 -176 915 -190"
+          fill="none" stroke="#e2c58a" stroke-width="1" opacity="0.7"/>
+    <animateTransform attributeName="transform" type="translate"
+      values="0 0;55 250;-40 520;35 780;0 950"
+      dur="15s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0.85;0.85;0"
+      keyTimes="0;0.12;0.85;1" dur="15s" repeatCount="indefinite"/>
+  </g>
+  <!-- Falling autumn leaf 11 -->
+  <g opacity="0.78">
+    <path d="M 1100 -300 C 1088 -312, 1075 -303, 1078 -291
+             C 1085 -277, 1108 -278, 1118 -296
+             C 1124 -308, 1110 -318, 1100 -300"
+          fill="#b84b32" stroke="#d6b879" stroke-width="1.2" stroke-linejoin="round">
+      <animateTransform attributeName="transform" type="rotate"
+        values="30 1100 -300;85 1100 -300;5 1100 -300;30 1100 -300"
+        dur="20s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.75;1;0.8;0.75"
+        dur="20s" repeatCount="indefinite"/>
+    </path>
+    <path d="M 1085 -287 Q 1100 -296 1115 -310"
+          fill="none" stroke="#e2c58a" stroke-width="1" opacity="0.7"/>
+    <animateTransform attributeName="transform" type="translate"
+      values="0 0;55 250;-40 520;35 780;0 950"
+      dur="20s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0.85;0.85;0"
+      keyTimes="0;0.12;0.85;1" dur="20s" repeatCount="indefinite"/>
+  </g>
+  <!-- Falling autumn leaf 12 -->
+  <g opacity="0.86">
+    <path d="M 300 -500 C 288 -512, 275 -503, 278 -491
+             C 285 -477, 308 -478, 318 -496
+             C 324 -508, 310 -518, 300 -500"
+          fill="#718b45" stroke="#d6b879" stroke-width="1.2" stroke-linejoin="round">
+      <animateTransform attributeName="transform" type="rotate"
+        values="-35 300 -500;20 300 -500;-60 300 -500;-35 300 -500"
+        dur="21s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.75;1;0.8;0.75"
+        dur="21s" repeatCount="indefinite"/>
+    </path>
+    <path d="M 285 -487 Q 300 -496 315 -510"
+          fill="none" stroke="#e2c58a" stroke-width="1" opacity="0.7"/>
+    <animateTransform attributeName="transform" type="translate"
+      values="0 0;55 250;-40 520;35 780;0 950"
+      dur="21s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0.85;0.85;0"
+      keyTimes="0;0.12;0.85;1" dur="21s" repeatCount="indefinite"/>
+  </g>
+  <!-- Falling autumn leaf 13 -->
+  <g opacity="0.62">
+    <path d="M 760 -450 C 748 -462, 735 -453, 738 -441
+             C 745 -427, 768 -428, 778 -446
+             C 784 -458, 770 -468, 760 -450"
+          fill="#c65b35" stroke="#d6b879" stroke-width="1.2" stroke-linejoin="round">
+      <animateTransform attributeName="transform" type="rotate"
+        values="30 760 -450;85 760 -450;5 760 -450;30 760 -450"
+        dur="22s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.75;1;0.8;0.75"
+        dur="22s" repeatCount="indefinite"/>
+    </path>
+    <path d="M 745 -437 Q 760 -446 775 -460"
+          fill="none" stroke="#e2c58a" stroke-width="1" opacity="0.7"/>
+    <animateTransform attributeName="transform" type="translate"
+      values="0 0;55 250;-40 520;35 780;0 950"
+      dur="22s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0.85;0.85;0"
+      keyTimes="0;0.12;0.85;1" dur="22s" repeatCount="indefinite"/>
+  </g>
+  <!-- Falling autumn leaf 14 -->
+  <g opacity="0.7">
+    <path d="M 500 -600 C 488 -612, 475 -603, 478 -591
+             C 485 -577, 508 -578, 518 -596
+             C 524 -608, 510 -618, 500 -600"
+          fill="#d66a32" stroke="#d6b879" stroke-width="1.2" stroke-linejoin="round">
+      <animateTransform attributeName="transform" type="rotate"
+        values="-35 500 -600;20 500 -600;-60 500 -600;-35 500 -600"
+        dur="24s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.75;1;0.8;0.75"
+        dur="24s" repeatCount="indefinite"/>
+    </path>
+    <path d="M 485 -587 Q 500 -596 515 -610"
+          fill="none" stroke="#e2c58a" stroke-width="1" opacity="0.7"/>
+    <animateTransform attributeName="transform" type="translate"
+      values="0 0;55 250;-40 520;35 780;0 950"
+      dur="24s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0.85;0.85;0"
+      keyTimes="0;0.12;0.85;1" dur="24s" repeatCount="indefinite"/>
+  </g>
+  <!-- Falling autumn leaf 15 -->
+  <g opacity="0.78">
+    <path d="M 1020 -700 C 1008 -712, 995 -703, 998 -691
+             C 1005 -677, 1028 -678, 1038 -696
+             C 1044 -708, 1030 -718, 1020 -700"
+          fill="#9b6b36" stroke="#d6b879" stroke-width="1.2" stroke-linejoin="round">
+      <animateTransform attributeName="transform" type="rotate"
+        values="30 1020 -700;85 1020 -700;5 1020 -700;30 1020 -700"
+        dur="25s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.75;1;0.8;0.75"
+        dur="25s" repeatCount="indefinite"/>
+    </path>
+    <path d="M 1005 -687 Q 1020 -696 1035 -710"
+          fill="none" stroke="#e2c58a" stroke-width="1" opacity="0.7"/>
+    <animateTransform attributeName="transform" type="translate"
+      values="0 0;55 250;-40 520;35 780;0 950"
+      dur="25s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0.85;0.85;0"
+      keyTimes="0;0.12;0.85;1" dur="25s" repeatCount="indefinite"/>
+  </g>
+
+  <!-- Solarpunk earth-tone palette -->
+  <rect x="680" y="560" width="40" height="40" fill="#b84b32"/>
+  <rect x="730" y="560" width="40" height="40" fill="#d66a32"/>
+  <rect x="780" y="560" width="40" height="40" fill="#e0c47d"/>
+  <rect x="830" y="560" width="40" height="40" fill="#b5c58a"/>
+  <rect x="880" y="560" width="40" height="40" fill="#9ba879"/>
+  <rect x="930" y="560" width="40" height="40" fill="#c69a62"/>
+  <rect x="980" y="560" width="40" height="40" fill="#718b45"/>
+  <rect x="1030" y="560" width="40" height="40" fill="#d7c6a0"/>
+
+  <!-- Bottom Prompt -->
+  <text x="40" y="790"
+        fill="#b5c58a"
+        font-size="28"
+        font-family="monospace">➜</text>
+
+  <text x="75" y="790"
+        fill="#c69a62"
+        font-size="28"
+        font-family="monospace">~</text>
+
+  <!-- Blinking Cursor -->
+  <rect x="115"
+        y="762"
+        width="18"
+        height="40"
+        fill="#d7c6a0">
+
+    <animate
+      attributeName="opacity"
+      values="1;0;1"
+      dur="1s"
+      repeatCount="indefinite"/>
+  </rect>
+
+</svg>
