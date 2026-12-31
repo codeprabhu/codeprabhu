@@ -1,13 +1,11 @@
+
 name: Update contribution city
 
 on:
   schedule:
-    # Daily refresh; avoid the top-of-hour Actions queue.
     - cron: "23 4 * * *"
   workflow_dispatch:
 
-# Explicit workflow-level permission overrides the repository's read-only
-# default for this workflow. No pull-request permissions are needed.
 permissions:
   contents: write
 
@@ -19,30 +17,35 @@ jobs:
   update-city:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-          cache: false
 
       - name: Generate current contribution city
         env:
           GITHUB_USERNAME: ${{ vars.CONTRIBUTION_USERNAME || github.repository_owner }}
           GH_TOKEN: ${{ secrets.GH_CONTRIBUTIONS_TOKEN || github.token }}
-        run: python scripts/generate_contribution_city.py --output assets/contribution-city.svg
+        run: |
+          python scripts/generate_contribution_city.py \
+            --output assets/contribution-city.svg
 
       - name: Commit updated SVG only when it changes
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
           git add assets/contribution-city.svg
+
           if git diff --cached --quiet; then
             echo "Contribution city is already current."
             exit 0
           fi
+
           git commit -m "chore: refresh contribution city"
           git push
